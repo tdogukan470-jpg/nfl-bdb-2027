@@ -28,3 +28,8 @@ Snap-level GEE with player clustering; sensor audit; IPW + Heckman selection cor
 - 759641 (host Tom Bliss): any public/external data allowed, but the submission should focus on BDB 2027 data.
 - 759621 (Kaggle staff): pre-registration hash posts not needed and not considered by judges; judging uses only the final Writeup and attached notebook.
 - Several teams posted pre-registration hashes, including a "2026 out-of-time test" on nflverse data from week 11 (759351): competitors are adding out-of-time evidence.
+
+## 2026-12-01 forum scan
+- 760644 (host Tom Bliss): in-game movement such as speed or acceleration is fine as an outcome metric for Gate 1; an adjusted in-game speed outcome qualifies. Our get-off and pressure outcomes are within this.
+- 761464: question on notebook licences (rules ask for an OSI-approved licence permitting commercial use; Kaggle public notebooks default to Apache-2.0). Our repo code is MIT. Host answer not read in full.
+- Other new threads (scouting reports as external data, drill attempts in release, acceleration sign) do not change our analysis.
