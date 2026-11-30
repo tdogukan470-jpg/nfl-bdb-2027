@@ -66,6 +66,8 @@ a, b, c = res["forty_poly"]; vmed = res["speed_p10_p50_p90"][1]
 tok["STOPWATCH"] = f"{abs(2 * a * vmed + b) * 0.5:.1f}"
 ppu = res["poe"]["interior"]["poe_pp_per_unit"]["b"]
 tok["PRESS100"] = f"{ppu:.1f}"
+tok["RESID_SD"] = f"{res['speed_sd_int'] * (1 - res['interior_corr_weight_speed'] ** 2) ** 0.5:.2f}"
+tok["W_FAST"] = f"{[c for c in res['matrix']['interior_cuts'] if c['cut'] == res['matrix']['interior_green_cut']][0]['w_fast']:.0f}"
 _rb = {k: v for k, v in res["robust"].items() if k != "Baseline (all controls)"}
 tok["N_RB"] = str(len(_rb)); tok["RB_MIN"] = f"{min(v['OR'] for v in _rb.values()):.2f}"; tok["RB_MAX"] = f"{max(v['OR'] for v in _rb.values()):.2f}"
 tok["PRESS_SEASON"] = str(int(round(ppu * 5)))
@@ -86,7 +88,7 @@ if xp.get("model", "gbm") == "league rate":
 else:
     mname = {"gbm": "gradient-boosted model", "logit": "logistic regression"}[xp["model"]]
     g = xp['logloss_gain_pct']; gtxt = f"log loss improves {g:.1f}% over the league rate" if g >= 0.05 else "log loss only matches the league rate"
-    tok["XP_SENTENCE"] = (f"Out of fold (folds grouped by rusher) a {'ridge logistic regression' if xp['model'] == 'logit' else 'regularized LightGBM [10]'} narrowly beat {'a regularized LightGBM [10]' if xp['model'] == 'logit' else 'a ridge logistic regression'}, but context predicts pressure only weakly (AUC {xp['auc_player_cv']:.2f}; {gtxt}), so POE stays close to the raw rate.")
+    tok["XP_SENTENCE"] = (f"Out of fold (folds grouped by rusher) a {'ridge logistic regression' if xp['model'] == 'logit' else 'regularized LightGBM [10]'} tied with {'a regularized LightGBM [10]' if xp['model'] == 'logit' else 'a ridge logistic regression'} (log loss equal to four decimals), but context predicts pressure only weakly (AUC {xp['auc_player_cv']:.2f}; {gtxt}), so POE stays close to the raw rate.")
 _ip = res.get("il_positions")
 if _ip:
     _dl = {"DT", "NT", "DE"}; tok["IL_NONDL"] = str(sum(v for k, v in _ip["players"].items() if k not in _dl)); tok["IL_NONDL_PCT"] = f"{100 * sum(v for k, v in _ip['snaps'].items() if k not in _dl) / sum(_ip['snaps'].values()):.0f}"
